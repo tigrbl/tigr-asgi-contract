@@ -19,6 +19,10 @@ status_notes:
 references: []
 body: |-
   Defines the WebTransport over HTTP/3 contract family for session, bidirectional stream, unidirectional stream, datagram, close, reset, and stop-sending event shapes. Source specification: draft-ietf-webtrans-http3-15 https://datatracker.ietf.org/doc/draft-ietf-webtrans-http3/. This remains a draft-target contract family and is not WebSocket.
+
+  ## Draft transport identity and subscription extension
+
+  Under draft SPEC-1054, an H3 WT scope associates its transport_session_id with the underlying connection_id and identifies the opening CONNECT stream as http_stream_id when exposed. Preserve native QUIC ownership and identity on child stream and datagram events. A child stream carries its own stream_id within the WT session.
 spec_kind: "normative"
 adr_ids:
   - "adr:1043"

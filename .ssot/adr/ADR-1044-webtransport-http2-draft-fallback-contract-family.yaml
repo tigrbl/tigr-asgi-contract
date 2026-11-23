@@ -31,3 +31,7 @@ body: |-
   Forbidden claims:
   - WebTransport-over-H2 rows must not claim QUIC datagram or QUIC stream-ID behavior.
   - WebTransport-over-H2 rows must not be flattened into WebTransport-over-H3 certification claims.
+
+  ## Draft transport identity extension
+
+  Under draft ADR-1048, use the same projected connection and WebTransport session vocabulary for the H2 fallback. Preserve the Extended CONNECT exchange and H2/capsule-backed lane identifiers under their own carrier rules. An H2 scope projects no QUIC-specific identity.

@@ -40,5 +40,9 @@ body: |-
   Tests must include scope capability denial cases, UnitIds mismatch cases, and completion-ordering cases.
   
   Cross-language parity must prove the same validator decisions for the same event sequence fixtures.
+
+  ## Draft transport identity and subscription extension
+
+  Apply draft SPEC-1054 to producers that advertise tigr.transport_identity v1. Validate the scope field matrix independently of base ASGI conformance. Validate consistency with any legacy WT session value on scope and event projections. Reject contradictory session ownership and preserve existing event-specific lifecycle and completion rules.
 spec_kind: "normative"
 adr_ids: []

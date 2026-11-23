@@ -35,3 +35,7 @@ body: |-
   Forbidden claims:
   - WebTransport contract rows must not be used as WebSocket rows.
   - Plain HTTP/3 rows must not imply WebTransport lane support.
+
+  ## Draft transport identity extension
+
+  Under draft ADR-1048, project the shared connection identity and the WebTransport transport session identity. A CONNECT request and its HTTP/3 stream identify the session's opening exchange, while WebTransport child streams and datagrams reference the session that owns them. Preserve QUIC-native lane semantics when validating the projected IDs.

@@ -1,0 +1,29 @@
+schema_version: "0.8.0"
+kind: "adr"
+id: "adr:1048"
+number: 1048
+slug: "versioned-asgi-transport-identity-extension"
+title: "Versioned ASGI transport identity extension"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Define an optional, versioned ASGI extension for server-observed connection, HTTP request, and transport-session identity."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  Define an optional, versioned ASGI extension for server-observed connection, HTTP request, and transport-session identity.
+  
+  ## Decision
+  
+  - Publish version 1 as `scope["extensions"]["tigr.transport_identity"]`. Canonical contract scopes normalize the extension into `ext.transport_identity`. The versioned scope payload carries `connection_id`, HTTP `request_id`, WebSocket or WebTransport `transport_session_id`, and `http_stream_id` when the HTTP carrier exposes one. A WebSocket upgrade or a WebTransport CONNECT may reference its opening HTTP request. That reference does not identify subsequent application messages.
+  - Require a connection ID in supported producer scopes that advertise the extension, a request ID on HTTP exchanges, and a transport session ID on WebSocket and WebTransport scopes. Legacy scopes can omit the extension. Keep transport ownership rules in scope and event validation. A WebTransport stream belongs to the declared session and a datagram carries session identity without stream fields.
+  - Preserve existing WebTransport event fields and wire types. Normalize the existing transport `session_id` to `transport_session_id`, and reject contradictory identities where both describe the same transport session. Keep the HTTP carrier stream distinct from a WebTransport child lane. Preserve H2 fallback and H3 carrier semantics through their existing family rules.
+  - Use canonical decimal strings when the new portable identity representation projects numeric native IDs. Define the same shape and ownership checks in the canonical schemas and generated Python, Rust, and TypeScript validators.
+  - Treat application requester, correlation, invocation, subscription, and engine identities as consumer-owned. Publish the extension additively, with compatibility rules for older producers and consumers. Retire redundant aliases only through a versioned compatibility decision.
+  
+  ## Verification
+  
+  Round-trip supported scopes across all generated languages, including large native stream IDs. Validate a producer without the extension, a conflict with legacy WT session identity, valid WT lane ownership, and datagrams without stream fields.

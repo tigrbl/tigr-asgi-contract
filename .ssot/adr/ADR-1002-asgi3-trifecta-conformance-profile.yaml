@@ -37,3 +37,7 @@ body: |-
   ## Classification update
   
   The ASGI3 trifecta remains the governing shape: `scope` carries envelope metadata, `receive` yields inbound event dictionaries, and `send` accepts outbound event dictionaries. Event classification is a derived contract layer over those facets, not a fourth ASGI surface.
+
+  ## Draft transport identity extension
+
+  The draft transport identity extension in ADR-1048 projects metadata on the scope facet. A producer that advertises it must satisfy extension schema and applicable scope and event ownership checks. Standard scope, receive, and send remain available to producers and consumers without the extension.

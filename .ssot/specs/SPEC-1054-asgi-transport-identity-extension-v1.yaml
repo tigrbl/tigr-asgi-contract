@@ -1,0 +1,49 @@
+schema_version: "0.8.0"
+kind: "spec"
+id: "spc:1054"
+number: 1054
+slug: "asgi-transport-identity-extension-v1"
+title: "ASGI Transport Identity Extension v1"
+status: "draft"
+origin: "repo-local"
+decision_date: null
+tags: []
+summary: "Define the version 1 ASGI transport identity extension, its normalized scope representation, and validation across generated languages."
+supersedes: []
+superseded_by: []
+status_notes: []
+references: []
+body: |-
+  Define the version 1 ASGI transport identity extension, its normalized scope representation, and validation across generated languages.
+  
+  ## Scope payload
+  
+  A server advertising this extension places the identity object at `scope["extensions"]["tigr.transport_identity"]`. The normalized contract scope represents the same object at `ext.transport_identity`. The producer supplies the fields below.
+  
+  | Field | Type | Presence and semantics |
+  | --- | --- | --- |
+  | version | Integer, value 1 | Required on each extension object. |
+  | connection_id | Nonempty opaque string | Required on HTTP, WebSocket, and WebTransport scopes that advertise the extension. Stable for the underlying accepted connection. |
+  | request_id | Nonempty opaque string | Required for HTTP. Optional for WebSocket and WebTransport, where it refers to the opening upgrade or CONNECT exchange alone. |
+  | transport_session_id | Nonempty opaque string | Required for WebSocket and WebTransport session scopes. Omit on standalone HTTP exchanges. |
+  | http_stream_id | Canonical decimal string | Optional for an exposed numeric HTTP carrier or CONNECT stream. Scoped to the connection. Canonical form is 0 or a nonzero digit followed by digits. |
+  
+  A server without this extension continues to provide valid base ASGI scopes. Extension-aware validation checks version and the field matrix when a producer advertises v1. The extension does not define lifespan identity. Keep application requester, correlation, invocation, subscription, and engine transaction identity outside this transport object.
+  
+  ## Event identity and legacy compatibility
+  
+  Normalize the existing transport session_id in WebTransport scope and event metadata to transport_session_id. When v1 and legacy identity coexist, reject any disagreement about the same runtime session. An event whose session identity is implicit inherits the owning scope. An existing event field required by its protocol schema remains required.
+  
+  A WebTransport stream and datagram belong to the scope's transport session. A stream event retains its existing native stream_id and a datagram retains its existing datagram_id where required. Datagram events omit stream fields. The CONNECT http_stream_id and a child WebTransport stream_id name different roles. Preserve the current wire field names and types in existing protocol schemas. When projecting numeric native IDs into the new portable representation, preserve their exact values as canonical decimal strings without numeric conversion through JavaScript Number.
+  
+  H3 preserves native QUIC-based stream and datagram ownership. H2 fallback preserves the Extended CONNECT and capsule-backed lane semantics. Neither carrier changes record completion or stream termination policy.
+  
+  ## Conformance
+  
+  Generate matching schemas and validators for Python, Rust, and TypeScript from canonical sources. Prove round trips for HTTP, WebSocket, H3 WebTransport, and H2 fallback scopes. Include base ASGI without the extension, malformed and unsupported versions, missing required fields, conflicting legacy identity, mixed-session stream or datagram events, and a numeric identifier above the JavaScript safe integer range.
+spec_kind: "normative"
+adr_ids:
+  - "adr:1048"
+  - "adr:1002"
+  - "adr:1043"
+  - "adr:1044"

@@ -61,6 +61,10 @@ body: |-
   Classification tests must prove that bidi stream, unidi client stream, unidi server stream, and datagram rows derive distinct `exchange` values without introducing a duplicate event-name field.
   
   Framing tests must prove that stream-lane framing requires boundary metadata and datagram-lane framing rejects `jsonrpc` and `ndjson` unless a future ADR/SPEC changes the rule.
+
+  ## Draft transport identity and subscription extension
+
+  Under draft SPEC-1054, resolve each WebTransport stream and datagram to the transport_session_id of its owning scope. Preserve stream_id on stream events and the existing datagram_id rules on datagram events. Datagram events omit stream fields. Apply the same ownership checks to both legacy and extension-aware projections.
 spec_kind: "normative"
 adr_ids:
   - "adr:1032"
