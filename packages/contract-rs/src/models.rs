@@ -1,4 +1,5 @@
 use crate::capabilities::FamilyCapabilities;
+use crate::transport_identity::TransportIdentityV1;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -47,6 +48,8 @@ pub struct ScopeExt {
     pub websocket: Option<WebSocketScopeExt>,
     pub sse: Option<SseScopeExt>,
     pub webtransport: Option<WebTransportScopeExt>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transport_identity: Option<TransportIdentityV1>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tigr.dev/asgi-contract/schemas/transport-identity-v1.schema.json",
+  "title": "TransportIdentityV1",
+  "type": "object",
+  "required": [
+    "version",
+    "connection_id"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "connection_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "transport_session_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "http_stream_id": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(?![\\s\\S])"
+    }
+  }
+}

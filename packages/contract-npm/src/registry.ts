@@ -1131,6 +1131,31 @@ export const EXTENSIONS = {
         "required": false
       }
     }
+  },
+  "tigr.transport_identity": {
+    "scope_key": "transport_identity",
+    "fields": {
+      "version": {
+        "type": "integer",
+        "required": true
+      },
+      "connection_id": {
+        "type": "string",
+        "required": true
+      },
+      "request_id": {
+        "type": "string",
+        "required": false
+      },
+      "transport_session_id": {
+        "type": "string",
+        "required": false
+      },
+      "http_stream_id": {
+        "type": "string",
+        "required": false
+      }
+    }
   }
 } as const;
 

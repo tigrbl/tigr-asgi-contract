@@ -23,7 +23,7 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `directions.yaml` | registry | `5b3e8f536f80` |
 | `event_classification.yaml` | registry | `a1a1c09b20e5` |
 | `exchanges.yaml` | registry | `efc32610dfb1` |
-| `extensions.yaml` | registry | `7da670b74348` |
+| `extensions.yaml` | registry | `9db8fb0c9182` |
 | `families.yaml` | registry | `e8a62db0c0ff` |
 | `frames.yaml` | registry | `20460c3307c9` |
 | `framing.yaml` | registry | `d7e90674cfa9` |
@@ -114,13 +114,14 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `schemas/manifest.schema.json` | schema | `57e8566de631` |
 | `schemas/pathsend.schema.json` | schema | `5ded01ee80d8` |
 | `schemas/protocols.schema.json` | schema | `2cabd7b55baa` |
-| `schemas/scope.schema.json` | schema | `2698752580f8` |
+| `schemas/scope.schema.json` | schema | `f5e5fb9e2750` |
 | `schemas/scope_types.schema.json` | schema | `8a79bbcb718a` |
 | `schemas/sse.schema.json` | schema | `42e060246611` |
 | `schemas/subevents.schema.json` | schema | `778d5c6ddc30` |
 | `schemas/surfaces.schema.json` | schema | `1926e68c0c96` |
 | `schemas/tls.schema.json` | schema | `c66e49f6031a` |
-| `schemas/transport.schema.json` | schema | `d54b83b136f1` |
+| `schemas/transport-identity-v1.schema.json` | schema | `70b88ff95b5a` |
+| `schemas/transport.schema.json` | schema | `f03d6bbd45c9` |
 | `schemas/websocket.schema.json` | schema | `b4e38fad362c` |
 | `schemas/webtransport.schema.json` | schema | `e6f9300bfe82` |
 | `scope_types.yaml` | registry | `620b4d20180e` |

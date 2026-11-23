@@ -1,4 +1,5 @@
 pub mod version;
+pub mod transport_identity;
 pub mod scope_types;
 pub mod channels;
 pub mod directions;

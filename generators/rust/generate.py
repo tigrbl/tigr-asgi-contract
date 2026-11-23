@@ -89,7 +89,9 @@ pub struct UnitIds {
     pub emit_id: Option<String>,
 }
 """)
+    write(OUT / "transport_identity.rs", Path(__file__).with_name("transport_identity.rs.in").read_text(encoding="utf-8"))
     write(OUT / "models.rs", """use crate::capabilities::FamilyCapabilities;
+use crate::transport_identity::TransportIdentityV1;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -138,6 +140,8 @@ pub struct ScopeExt {
     pub websocket: Option<WebSocketScopeExt>,
     pub sse: Option<SseScopeExt>,
     pub webtransport: Option<WebTransportScopeExt>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transport_identity: Option<TransportIdentityV1>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -252,6 +256,7 @@ pub struct ContractEvent {{
         + "\n];\n",
     )
     write(OUT / "lib.rs", """pub mod version;
+pub mod transport_identity;
 pub mod scope_types;
 pub mod channels;
 pub mod directions;

@@ -1,4 +1,5 @@
 export * from "./scope_types";
+export * from "./transport_identity";
 export * from "./channels";
 export * from "./directions";
 export * from "./framing";

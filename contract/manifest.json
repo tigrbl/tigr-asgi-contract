@@ -43,7 +43,7 @@
     },
     {
       "path": "extensions.yaml",
-      "sha256": "7da670b743483af8e7e7aa1beca5e9ee2139e6e235043f2635e8dc55136842c4"
+      "sha256": "9db8fb0c918274ef738a6d44dffb2058388ce6716ca253d071abaf44af1382bc"
     },
     {
       "path": "families.yaml",
@@ -407,7 +407,7 @@
     },
     {
       "path": "schemas/scope.schema.json",
-      "sha256": "2698752580f89d257e224aa99539ad378a3df064f1ac4788ee5e0541400bdff0"
+      "sha256": "f5e5fb9e275002dbfe78f82a16a69bd7feb632a55b523a153b2efb2faf226849"
     },
     {
       "path": "schemas/scope_types.schema.json",
@@ -430,8 +430,12 @@
       "sha256": "c66e49f6031a5b857f6b5a3e47080e4fb634bc41352f34a5de4d004124dc4d43"
     },
     {
+      "path": "schemas/transport-identity-v1.schema.json",
+      "sha256": "70b88ff95b5a292578bfd31515caefdca47cb221a49ba6132bec88826a0472b0"
+    },
+    {
       "path": "schemas/transport.schema.json",
-      "sha256": "d54b83b136f194927960f5543532a19688f0661d7bab524dc8531e6befa86a4d"
+      "sha256": "f03d6bbd45c960e935033a6f5f9f85f92a83bfe6366b520080bd7bd76d01987f"
     },
     {
       "path": "schemas/websocket.schema.json",

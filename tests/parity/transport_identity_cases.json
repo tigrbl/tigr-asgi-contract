@@ -1,0 +1,192 @@
+[
+  {
+    "name": "http",
+    "scope": "http",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "request-1",
+      "http_stream_id": "9007199254740993"
+    }
+  },
+  {
+    "name": "websocket",
+    "scope": "websocket",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "transport_session_id": "ws-1"
+    }
+  },
+  {
+    "name": "wt_h3",
+    "scope": "webtransport",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "connect-1",
+      "transport_session_id": "wt-1",
+      "http_stream_id": "4"
+    },
+    "legacy": "wt-1",
+    "event": {
+      "type": "webtransport.stream.receive",
+      "session_id": "wt-1",
+      "stream_id": 12
+    }
+  },
+  {
+    "name": "wt_h2",
+    "scope": "webtransport",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "connect-1",
+      "transport_session_id": "wt-1",
+      "http_stream_id": "3"
+    },
+    "legacy": "wt-1",
+    "event": {
+      "type": "webtransport.datagram.receive",
+      "session_id": "wt-1",
+      "datagram_id": 3
+    }
+  },
+  {
+    "name": "unsupported_version",
+    "scope": "http",
+    "identity": {
+      "version": 2,
+      "connection_id": "connection-1",
+      "request_id": "request-1",
+      "http_stream_id": "9007199254740993"
+    },
+    "error": "identity_version"
+  },
+  {
+    "name": "invalid_payload",
+    "scope": "http",
+    "identity": null,
+    "error": "identity_payload"
+  },
+  {
+    "name": "missing_http_request",
+    "scope": "http",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1"
+    },
+    "error": "identity_scope"
+  },
+  {
+    "name": "http_with_session",
+    "scope": "http",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "connect-1",
+      "transport_session_id": "wt-1",
+      "http_stream_id": "4"
+    },
+    "error": "identity_scope"
+  },
+  {
+    "name": "lifespan",
+    "scope": "lifespan",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1"
+    },
+    "error": "identity_scope"
+  },
+  {
+    "name": "empty_connection",
+    "scope": "http",
+    "identity": {
+      "version": 1,
+      "connection_id": " \t",
+      "request_id": "request-1",
+      "http_stream_id": "9007199254740993"
+    },
+    "error": "identity_payload"
+  },
+  {
+    "name": "null_optional",
+    "scope": "http",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "request-1",
+      "http_stream_id": null
+    },
+    "error": "identity_payload"
+  },
+  {
+    "name": "numeric_stream",
+    "scope": "http",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "request-1",
+      "http_stream_id": 9007199254740992
+    },
+    "error": "identity_payload"
+  },
+  {
+    "name": "noncanonical_stream",
+    "scope": "http",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "request-1",
+      "http_stream_id": "01"
+    },
+    "error": "identity_payload"
+  },
+  {
+    "name": "legacy_conflict",
+    "scope": "webtransport",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "connect-1",
+      "transport_session_id": "wt-1",
+      "http_stream_id": "4"
+    },
+    "legacy": "wt-2",
+    "error": "identity_owner"
+  },
+  {
+    "name": "event_conflict",
+    "scope": "webtransport",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "connect-1",
+      "transport_session_id": "wt-1",
+      "http_stream_id": "4"
+    },
+    "event": {
+      "type": "webtransport.stream.receive",
+      "session_id": "wt-2",
+      "stream_id": 12
+    },
+    "error": "identity_owner"
+  },
+  {
+    "name": "datagram_with_stream",
+    "scope": "webtransport",
+    "identity": {
+      "version": 1,
+      "connection_id": "connection-1",
+      "request_id": "connect-1",
+      "transport_session_id": "wt-1",
+      "http_stream_id": "4"
+    },
+    "event": {
+      "type": "webtransport.datagram.receive",
+      "stream_id": 4
+    },
+    "error": "identity_lane"
+  }
+]

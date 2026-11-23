@@ -6,9 +6,9 @@ Generated TypeScript and TSX contract package for the Tigr ASGI contract. It is 
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | `tigr-asgi-contract` | `0.3.5` | `packages/contract-py` | 24 | Enums, models, validators |
-| npm | **`@tigrbljs/tigr-asgi-contract`** | `0.3.5` | `packages/contract-npm` | 23 | TypeScript and TSX surfaces |
-| rust | `tigr_asgi_contract_rs` | `0.3.5` | `packages/contract-rs` | 20 | Serde-friendly contract surfaces |
+| python | `tigr-asgi-contract` | `0.3.5` | `packages/contract-py` | 25 | Enums, models, validators |
+| npm | **`@tigrbljs/tigr-asgi-contract`** | `0.3.5` | `packages/contract-npm` | 24 | TypeScript and TSX surfaces |
+| rust | `tigr_asgi_contract_rs` | `0.3.5` | `packages/contract-rs` | 21 | Serde-friendly contract surfaces |
 
 ## Generated Surface Matrix
 
@@ -32,6 +32,7 @@ Generated TypeScript and TSX contract package for the Tigr ASGI contract. It is 
 | `scope` | `src/scope.ts` |
 | `scope_types` | `src/scope_types.ts` |
 | `subevents` | `src/subevents.ts` |
+| `transport_identity` | `src/transport_identity.ts` |
 | `validators` | `src/validators.ts` |
 | `tsx/BindingBadge` | `tsx/BindingBadge` |
 | `tsx/FamilyBadge` | `tsx/FamilyBadge` |

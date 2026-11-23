@@ -1,4 +1,5 @@
 import type { FamilyCapabilities } from "./capabilities";
+import type { TransportIdentityV1 } from "./transport_identity";
 
 export interface TlsMetadata {
   version?: string | null;
@@ -40,6 +41,7 @@ export interface ScopeExt {
   websocket?: WebSocketScopeExt | null;
   sse?: SseScopeExt | null;
   webtransport?: WebTransportScopeExt | null;
+  transport_identity?: TransportIdentityV1 | null;
 }
 
 export interface DerivedEvent {

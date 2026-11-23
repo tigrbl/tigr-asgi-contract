@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from .capabilities import FamilyCapabilities
+from .transport_identity import TransportIdentityV1
 
 
 class TlsMetadata(BaseModel):
@@ -42,6 +43,7 @@ class ScopeExt(BaseModel):
     websocket: WebSocketScopeExt | None = None
     sse: SseScopeExt | None = None
     webtransport: WebTransportScopeExt | None = None
+    transport_identity: TransportIdentityV1 | None = None
 
 
 class DerivedEvent(BaseModel):

@@ -14,9 +14,9 @@
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | `tigr-asgi-contract` | `0.3.5` | `packages/contract-py` | 24 | Enums, models, validators |
-| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.5` | `packages/contract-npm` | 23 | TypeScript and TSX surfaces |
-| rust | `tigr_asgi_contract_rs` | `0.3.5` | `packages/contract-rs` | 20 | Serde-friendly contract surfaces |
+| python | `tigr-asgi-contract` | `0.3.5` | `packages/contract-py` | 25 | Enums, models, validators |
+| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.5` | `packages/contract-npm` | 24 | TypeScript and TSX surfaces |
+| rust | `tigr_asgi_contract_rs` | `0.3.5` | `packages/contract-rs` | 21 | Serde-friendly contract surfaces |
 
 ## Release Matrix
 

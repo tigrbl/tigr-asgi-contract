@@ -4,7 +4,7 @@ run-name: CI / Validate Contract / ${{ github.event_name }} / ${{ github.event.p
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, master]
   merge_group:
   schedule:
     - cron: '0 09 * * *'
@@ -55,3 +55,17 @@ jobs:
       - run: uv sync --frozen --python ${{ matrix.python-version }}
       - run: uv run --frozen python tools/generate_all.py
       - run: git diff --exit-code
+
+  verify-transport-identity:
+    name: Verify transport identity across languages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: uv sync --frozen --python 3.13
+      - run: uv run --frozen pytest -q tests/contract/test_transport_identity_extension_v1.py
+      - run: node --test tests/parity/test_transport_identity.mjs
+      - run: cargo test --locked -p tigr_asgi_contract_rs --test transport_identity

@@ -102,5 +102,107 @@
       "$ref": "transport.schema.json#/$defs/scopeExt"
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "ext": {
+                "required": [
+                  "transport_identity"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "http"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "ext": {
+            "properties": {
+              "transport_identity": {
+                "required": [
+                  "request_id"
+                ],
+                "not": {
+                  "required": [
+                    "transport_session_id"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "ext": {
+                "required": [
+                  "transport_identity"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "enum": [
+                  "websocket",
+                  "webtransport"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "ext": {
+            "properties": {
+              "transport_identity": {
+                "required": [
+                  "transport_session_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ext": {
+            "required": [
+              "transport_identity"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "http",
+              "websocket",
+              "webtransport"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

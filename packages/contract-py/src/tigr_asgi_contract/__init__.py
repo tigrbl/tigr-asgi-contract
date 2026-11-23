@@ -41,3 +41,5 @@ __all__ = [
     "event_payload_schema_errors", "frame_payload_schema_errors", "validate_event_payload_schema", "validate_frame_payload_schema",
     "validate_event_payload_schema_strict", "validate_frame_payload_schema_strict",
 ]
+
+from .transport_identity import TransportIdentityV1, validate_transport_identity

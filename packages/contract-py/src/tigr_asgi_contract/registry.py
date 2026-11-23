@@ -842,7 +842,18 @@ EXTENSIONS = {'asgi.pathsend': {'event_type': 'http.response.pathsend',
                          'peer_identity': {'required': False, 'type': 'string'},
                          'verified': {'required': False, 'type': 'boolean'},
                          'version': {'required': False, 'type': 'string'}},
-              'scope_key': 'tls'}}
+              'scope_key': 'tls'},
+ 'tigr.transport_identity': {'fields': {'connection_id': {'required': True,
+                                                          'type': 'string'},
+                                        'http_stream_id': {'required': False,
+                                                           'type': 'string'},
+                                        'request_id': {'required': False,
+                                                       'type': 'string'},
+                                        'transport_session_id': {'required': False,
+                                                                 'type': 'string'},
+                                        'version': {'required': True,
+                                                    'type': 'integer'}},
+                             'scope_key': 'transport_identity'}}
 
 CHANNELS = ['receive', 'send']
 
