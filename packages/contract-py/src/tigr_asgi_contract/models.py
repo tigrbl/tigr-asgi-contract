@@ -35,6 +35,9 @@ class WebTransportScopeExt(BaseModel):
     supports_bidi_streams: bool = False
     supports_uni_streams: bool = False
     max_datagram_size: int | None = None
+    offered_protocols: list[str] = Field(default_factory=list)
+    selected_protocol: str | None = None
+    supports_server_uni_open: bool = False
 
 
 class ScopeExt(BaseModel):

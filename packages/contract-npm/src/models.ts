@@ -33,6 +33,9 @@ export interface WebTransportScopeExt {
   supports_bidi_streams?: boolean;
   supports_uni_streams?: boolean;
   max_datagram_size?: number | null;
+  offered_protocols?: string[];
+  selected_protocol?: string | null;
+  supports_server_uni_open?: boolean;
 }
 
 export interface ScopeExt {

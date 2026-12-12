@@ -123,7 +123,8 @@ Canonical npm artifact package for the Tigr ASGI contract. This package ships th
 | `schemas/transport-identity-v1.schema.json` | schema | `70b88ff95b5a` |
 | `schemas/transport.schema.json` | schema | `f03d6bbd45c9` |
 | `schemas/websocket.schema.json` | schema | `b4e38fad362c` |
-| `schemas/webtransport.schema.json` | schema | `e6f9300bfe82` |
+| `schemas/webtransport-open-v1.schema.json` | schema | `2a71422f0294` |
+| `schemas/webtransport.schema.json` | schema | `dd62d3229515` |
 | `scope_types.yaml` | registry | `620b4d20180e` |
 | `semantics.yaml` | registry | `e3bc8fe532b8` |
 | `subevents.yaml` | registry | `3f5432b79a57` |

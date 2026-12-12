@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "webtransport-open-v1.schema.json",
+  "description": "Optional server unidirectional allocation extension gated by supports_server_uni_open. The physical ID is local until first write.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stream_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stream_direction": {
+      "enum": [
+        "server_to_client",
+        "bidi",
+        "client_to_server"
+      ]
+    },
+    "physical_stream_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "error": {
+      "enum": [
+        "unsupported_direction",
+        "already_open",
+        "allocation_failed"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "request_id",
+    "stream_id",
+    "stream_direction"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "type": {
+          "const": "webtransport.stream.open"
+        },
+        "stream_direction": {
+          "const": "server_to_client"
+        },
+        "error": false,
+        "physical_stream_id": false
+      }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "webtransport.stream.opened"
+        },
+        "stream_direction": {
+          "const": "server_to_client"
+        },
+        "error": false
+      },
+      "required": [
+        "physical_stream_id",
+        "session_id"
+      ]
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "webtransport.stream.open_failed"
+        },
+        "physical_stream_id": false
+      },
+      "required": [
+        "session_id",
+        "error"
+      ]
+    }
+  ]
+}
