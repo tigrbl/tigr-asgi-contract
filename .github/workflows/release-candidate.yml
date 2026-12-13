@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: actions/checkout@v5
         with:
@@ -111,9 +111,9 @@ jobs:
           toolchain: ${{ matrix.rust-version }}
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.11'
       - uses: astral-sh/setup-uv@v7
-      - run: uv run --no-project --python 3.10 python packages/artifacts-rs/scripts/vendor_contract.py
+      - run: uv run --no-project --python 3.11 python packages/artifacts-rs/scripts/vendor_contract.py
       - run: cargo check --manifest-path packages/contract-rs/Cargo.toml
       - run: cargo check --manifest-path packages/artifacts-rs/Cargo.toml
       - run: cargo package --manifest-path packages/contract-rs/Cargo.toml --allow-dirty --no-verify
@@ -133,7 +133,7 @@ jobs:
           ref: ${{ inputs.ref_name != '' && inputs.ref_name || github.ref_name }}
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.11'
       - uses: astral-sh/setup-uv@v7
       - uses: actions/setup-node@v5
         with:
@@ -141,7 +141,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: '1.95.0'
-      - run: uv sync --frozen --python 3.10
+      - run: uv sync --frozen --python 3.11
       - id: meta
         shell: bash
         run: |

@@ -69,16 +69,16 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
 
-      - name: Install Python 3.10
+      - name: Install Python 3.11
         uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.11'
 
       - name: Setup uv
         uses: astral-sh/setup-uv@v7
 
       - name: Sync Python release tooling
-        run: uv sync --frozen --python 3.10
+        run: uv sync --frozen --python 3.11
 
       - name: Bump unified release version
         run: uv run --frozen python tools/bump_release_version.py --bump "${{ inputs.bump_type }}"
