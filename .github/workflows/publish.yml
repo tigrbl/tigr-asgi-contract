@@ -205,9 +205,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.11'
       - uses: astral-sh/setup-uv@v7
-      - run: uv sync --frozen --python 3.10
+      - run: uv sync --frozen --python 3.11
       - env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -217,7 +217,7 @@ jobs:
       - run: uv run --frozen python tools/check_versions.py
       - run: uv run --frozen python tools/generate_all.py
       - run: git diff --exit-code
-      - run: uv run --no-project --python 3.10 python packages/artifacts-rs/scripts/vendor_contract.py
+      - run: uv run --no-project --python 3.11 python packages/artifacts-rs/scripts/vendor_contract.py
       - name: Publish tigr_asgi_contract_artifacts_rs
         uses: cobycloud/actions/actions/crates-publish@main
         with:

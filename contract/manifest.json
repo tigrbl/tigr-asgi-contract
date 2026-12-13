@@ -1,7 +1,7 @@
 {
   "name": "tigr-asgi-contract",
-  "contract_version": "0.3.5",
-  "artifact_version": "0.3.5",
+  "contract_version": "0.3.6-dev1",
+  "artifact_version": "0.3.6-dev1",
   "serde_version": 1,
   "schema_draft": "2020-12",
   "files": [
@@ -23,7 +23,7 @@
     },
     {
       "path": "compatibility.yaml",
-      "sha256": "e35b1a1c860480b0730dd499e2a0d4c32e466a292b56373bc54b8fab9a73d9f9"
+      "sha256": "ae53cdc4b8c69fef84593b1cf1f83141257812547ac66928166b8323b9e821d7"
     },
     {
       "path": "completion.yaml",
@@ -442,8 +442,12 @@
       "sha256": "b4e38fad362c1d6c49c3f3c18e01a3439b6cf6e57f1154faf4da4d2ea92f0e78"
     },
     {
+      "path": "schemas/webtransport-open-v1.schema.json",
+      "sha256": "2a71422f029413fdc5826d23c10d3f6e4b5038b9e651315988f351309eb5a24e"
+    },
+    {
       "path": "schemas/webtransport.schema.json",
-      "sha256": "e6f9300bfe825494902e5c8ff064447b1cca932ca44fc2906cfeb500e36b651c"
+      "sha256": "dd62d3229515da30572ca86fe0eb32d06d66d815463136bc657cac43a6848e5b"
     },
     {
       "path": "scope_types.yaml",

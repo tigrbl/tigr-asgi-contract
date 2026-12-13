@@ -27,11 +27,11 @@ This repository uses a strict six-step release lifecycle:
 
 ### CI sequence
 
-1. Validate YAML and JSON Schema on Python `3.10` through `3.14`.
+1. Validate YAML and JSON Schema on Python `3.11` through `3.15`.
 2. Rebuild `manifest.json` and `checksums.txt` and fail if tracked files change.
 3. Regenerate downstream packages and fail if tracked files change across the same Python matrix.
 4. Run parity and packaging checks across:
-   - Python `3.10` through `3.14`
+   - Python `3.11` through `3.15`
    - Node `21` through `25`
    - Rust `1.91.0` through `1.95.0`
 5. Generate and upload a bindings preview artifact automatically on pull requests, `main` pushes, merge queues, and the daily scheduled CI run.
@@ -42,7 +42,7 @@ Promotion is the creation of an immutable release-candidate bundle.
 
 The release-candidate workflow performs:
 
-1. matrix validation across Python `3.10` through `3.14`, Node `21` through `25`, and Rust `1.91.0` through `1.95.0`
+1. matrix validation across Python `3.11` through `3.15`, Node `21` through `25`, and Rust `1.91.0` through `1.95.0`
 2. regeneration
 3. clean-tree verification
 4. package and release bundle build

@@ -6,9 +6,9 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | `tigr-asgi-contract-artifacts` | `0.3.5` | `packages/artifacts-py` | 1 | Vendored file accessors |
-| npm | `@tigrbljs/tigr-asgi-contract-artifacts` | `0.3.5` | `packages/artifacts-npm` | 4 | Packaged artifact exports |
-| rust | **`tigr_asgi_contract_artifacts_rs`** | `0.3.5` | `packages/artifacts-rs` | 1 | Embedded artifact accessors |
+| python | `tigr-asgi-contract-artifacts` | `0.3.6-dev1` | `packages/artifacts-py` | 1 | Vendored file accessors |
+| npm | `@tigrbljs/tigr-asgi-contract-artifacts` | `0.3.6-dev1` | `packages/artifacts-npm` | 4 | Packaged artifact exports |
+| rust | **`tigr_asgi_contract_artifacts_rs`** | `0.3.6-dev1` | `packages/artifacts-rs` | 1 | Embedded artifact accessors |
 
 ## Artifact Inventory Matrix
 
@@ -18,7 +18,7 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `bindings.yaml` | registry | `0a08946ef696` |
 | `capabilities.yaml` | registry | `8ca0167eccbc` |
 | `channels.yaml` | registry | `66a6a3b36551` |
-| `compatibility.yaml` | registry | `e35b1a1c8604` |
+| `compatibility.yaml` | registry | `ae53cdc4b8c6` |
 | `completion.yaml` | registry | `9d12d80a74b0` |
 | `directions.yaml` | registry | `5b3e8f536f80` |
 | `event_classification.yaml` | registry | `a1a1c09b20e5` |
@@ -123,7 +123,8 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `schemas/transport-identity-v1.schema.json` | schema | `70b88ff95b5a` |
 | `schemas/transport.schema.json` | schema | `f03d6bbd45c9` |
 | `schemas/websocket.schema.json` | schema | `b4e38fad362c` |
-| `schemas/webtransport.schema.json` | schema | `e6f9300bfe82` |
+| `schemas/webtransport-open-v1.schema.json` | schema | `2a71422f0294` |
+| `schemas/webtransport.schema.json` | schema | `dd62d3229515` |
 | `scope_types.yaml` | registry | `620b4d20180e` |
 | `semantics.yaml` | registry | `e3bc8fe532b8` |
 | `subevents.yaml` | registry | `3f5432b79a57` |
@@ -134,8 +135,8 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | Field | Value |
 | --- | --- |
 | Contract name | `tigr-asgi-contract` |
-| Contract version | `0.3.5` |
-| Artifact version | `0.3.5` |
+| Contract version | `0.3.6-dev1` |
+| Artifact version | `0.3.6-dev1` |
 | Serde version | `1` |
 | Schema draft | `2020-12` |
 | Bindings | 7 |
@@ -170,7 +171,7 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | Compatibility field | Value | Meaning | Source |
 | --- | --- | --- | --- |
 | `contract_name` | `tigr-asgi-contract` | Canonical contract identifier | `contract/compatibility.yaml` |
-| `contract_version` | `0.3.5` | Published contract version | `contract/compatibility.yaml` |
+| `contract_version` | `0.3.6-dev1` | Published contract version | `contract/compatibility.yaml` |
 | `serde_version` | `1` | Serialization surface version | `contract/compatibility.yaml` |
 | `schema_draft` | `2020-12` | JSON Schema draft level | `contract/compatibility.yaml` |
 

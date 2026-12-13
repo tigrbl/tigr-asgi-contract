@@ -131,6 +131,11 @@ pub struct WebTransportScopeExt {
     pub supports_bidi_streams: bool,
     pub supports_uni_streams: bool,
     pub max_datagram_size: Option<u64>,
+    #[serde(default)]
+    pub offered_protocols: Vec<String>,
+    pub selected_protocol: Option<String>,
+    #[serde(default)]
+    pub supports_server_uni_open: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
