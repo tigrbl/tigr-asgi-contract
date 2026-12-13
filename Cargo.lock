@@ -147,7 +147,7 @@ dependencies = [
 
 [[package]]
 name = "tigr_asgi_contract_artifacts_rs"
-version = "0.3.5"
+version = "0.3.6-dev1"
 dependencies = [
  "serde_json",
  "serde_yml",
@@ -155,7 +155,7 @@ dependencies = [
 
 [[package]]
 name = "tigr_asgi_contract_rs"
-version = "0.3.5"
+version = "0.3.6-dev1"
 dependencies = [
  "serde",
  "serde_json",

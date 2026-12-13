@@ -145,6 +145,27 @@ def current_version(root: Path) -> str:
     return next(iter(observed))
 
 
+def sync_workspace_locks(root: Path, version: str) -> None:
+    cargo = root / "Cargo.lock"
+    if cargo.exists():
+        text = cargo.read_text(encoding="utf-8")
+        for package in ("artifacts-rs", "contract-rs"):
+            manifest = root / "packages" / package / "Cargo.toml"
+            name = tomllib.loads(manifest.read_text(encoding="utf-8"))["package"]["name"]
+            pattern = rf'(?m)^(name = "{re.escape(name)}"\nversion = ")[^"]+"$'
+            text, count = re.subn(pattern, rf'\g<1>{version}"', text)
+            if count != 1:
+                raise RuntimeError(f"Expected one Cargo.lock entry for {name}")
+        cargo.write_text(text, encoding="utf-8")
+
+    npm = root / "package-lock.json"
+    if npm.exists():
+        lock = json.loads(npm.read_text(encoding="utf-8"))
+        for package in ("artifacts-npm", "contract-npm"):
+            lock["packages"][f"packages/{package}"]["version"] = version
+        npm.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+
+
 def bump_repo_version(root: Path, bump_type: str) -> tuple[str, str]:
     current = current_version(root)
     new_version = bump_version(current, bump_type)
@@ -152,6 +173,7 @@ def bump_repo_version(root: Path, bump_type: str) -> tuple[str, str]:
         return current, new_version
     for relative_path in VERSION_PATHS:
         write_version(root / relative_path, current, new_version)
+    sync_workspace_locks(root, new_version)
     return current, new_version
 
 

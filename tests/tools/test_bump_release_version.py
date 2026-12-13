@@ -98,3 +98,24 @@ def test_bump_repo_version_requires_consistent_versions(tmp_path: Path) -> None:
 
     with pytest.raises(RuntimeError, match="out of sync"):
         MODULE.bump_repo_version(tmp_path, "patch")
+
+
+def test_finalize_updates_only_workspace_lock_entries(tmp_path: Path) -> None:
+    import json
+    import tomllib
+
+    write_files(tmp_path, "0.3.6-dev1")
+    cargo = tmp_path / "Cargo.lock"
+    cargo.write_text("".join(
+        f'[[package]]\nname = "{name}"\nversion = "0.3.6-dev1"\n'
+        for name in ("tigr_artifacts", "tigr_contract", "unrelated")
+    ))
+    npm = tmp_path / "package-lock.json"
+    npm.write_text(json.dumps({"packages": {
+        name: {"version": "0.3.6-dev1"}
+        for name in ("packages/artifacts-npm", "packages/contract-npm", "node_modules/other")
+    }}))
+    MODULE.bump_repo_version(tmp_path, "finalize")
+    expected = ["0.3.6", "0.3.6", "0.3.6-dev1"]
+    assert [p["version"] for p in tomllib.loads(cargo.read_text())["package"]] == expected
+    assert [p["version"] for p in json.loads(npm.read_text())["packages"].values()] == expected
