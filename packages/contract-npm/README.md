@@ -6,9 +6,9 @@ Generated TypeScript and TSX contract package for the Tigr ASGI contract. It is 
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | `tigr-asgi-contract` | `0.3.6-dev1` | `packages/contract-py` | 25 | Enums, models, validators |
-| npm | **`@tigrbljs/tigr-asgi-contract`** | `0.3.6-dev1` | `packages/contract-npm` | 24 | TypeScript and TSX surfaces |
-| rust | `tigr_asgi_contract_rs` | `0.3.6-dev1` | `packages/contract-rs` | 21 | Serde-friendly contract surfaces |
+| python | `tigr-asgi-contract` | `0.3.6` | `packages/contract-py` | 25 | Enums, models, validators |
+| npm | **`@tigrbljs/tigr-asgi-contract`** | `0.3.6` | `packages/contract-npm` | 24 | TypeScript and TSX surfaces |
+| rust | `tigr_asgi_contract_rs` | `0.3.6` | `packages/contract-rs` | 21 | Serde-friendly contract surfaces |
 
 ## Generated Surface Matrix
 
@@ -44,8 +44,8 @@ Generated TypeScript and TSX contract package for the Tigr ASGI contract. It is 
 | Field | Value |
 | --- | --- |
 | Contract name | `tigr-asgi-contract` |
-| Contract version | `0.3.6-dev1` |
-| Artifact version | `0.3.6-dev1` |
+| Contract version | `0.3.6` |
+| Artifact version | `0.3.6` |
 | Serde version | `1` |
 | Schema draft | `2020-12` |
 | Bindings | 7 |
@@ -80,7 +80,7 @@ Generated TypeScript and TSX contract package for the Tigr ASGI contract. It is 
 | Compatibility field | Value | Meaning | Source |
 | --- | --- | --- | --- |
 | `contract_name` | `tigr-asgi-contract` | Canonical contract identifier | `contract/compatibility.yaml` |
-| `contract_version` | `0.3.6-dev1` | Published contract version | `contract/compatibility.yaml` |
+| `contract_version` | `0.3.6` | Published contract version | `contract/compatibility.yaml` |
 | `serde_version` | `1` | Serialization surface version | `contract/compatibility.yaml` |
 | `schema_draft` | `2020-12` | JSON Schema draft level | `contract/compatibility.yaml` |
 
