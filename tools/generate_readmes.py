@@ -683,7 +683,7 @@ def render_contract_readme(ecosystem: str, data: dict, meta: dict[str, dict], mo
         "npm": "Generated TypeScript and TSX contract package for the Tigr ASGI contract.",
         "rust": "Generated Rust contract crate for the Tigr ASGI contract.",
     }
-    return render_markdown(
+    result = render_markdown(
         f"""\
         # {names[ecosystem]}
 
@@ -700,6 +700,26 @@ def render_contract_readme(ecosystem: str, data: dict, meta: dict[str, dict], mo
         {shared_contract_matrices(data)}
         """
     )
+
+    if ecosystem == "python":
+        result = result.rstrip() + """
+
+## HTTP identity lifetime
+
+Create one immutable `BoundConnection(connection_id)` per physical connection.
+Call `connection.request(request_id, stream_id)` for each HTTP request. Omit
+the stream ID for HTTP/1.1. The result is a fresh mapping for
+`scope["extensions"]["tigr.transport_identity"]`. Its Python-only connection
+reference is optional. Consumers must also handle a plain version 1 mapping.
+Connection IDs do not establish authentication or authorize request reuse.
+
+A request-local ASGI sender may implement `bind_tigr_correlation(value: bytes)`.
+Returning exactly `True` promises to replace any existing x-correlation-id on
+response start. Middleware which changes response handling must omit the
+capability unless it preserves this behavior. Other senders use the standard
+ASGI response wrapper.
+"""
+    return result
 
 
 def write(path: Path, content: str) -> None:

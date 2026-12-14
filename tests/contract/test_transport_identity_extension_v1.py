@@ -47,3 +47,28 @@ def test_scope_schema_accepts_legacy_and_validates_advertised_identity():
     assert validator.is_valid(scope)
     del scope["ext"]["transport_identity"]["request_id"]
     assert not validator.is_valid(scope)
+
+
+def test_connection_binding_is_local_and_v1_compatible():
+    from dataclasses import FrozenInstanceError
+    from tigr_asgi_contract import BoundConnection
+
+    connection = BoundConnection("c")
+    first = connection.request("a", 0)
+    second = connection.request("b")
+    assert first.connection is second.connection is connection
+    assert json.loads(json.dumps(first)) == {
+        "version": 1, "connection_id": "c", "request_id": "a", "http_stream_id": "0"
+    }
+    assert validate_transport_identity("http", first).http_stream_id == "0"
+    first.clear()
+    assert second == {"version": 1, "connection_id": "c", "request_id": "b"}
+    with pytest.raises(FrozenInstanceError):
+        connection.connection_id = "other"
+    for value in (True, -1, "0"):
+        with pytest.raises(ValueError):
+            connection.request("b", value)
+    with pytest.raises(ValueError):
+        connection.request(" ")
+    with pytest.raises(ValueError):
+        BoundConnection("")
