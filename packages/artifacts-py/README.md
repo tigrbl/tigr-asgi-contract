@@ -6,9 +6,9 @@ Canonical Python artifact package for the Tigr ASGI contract. This package ships
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | **`tigr-asgi-contract-artifacts`** | `0.3.6` | `packages/artifacts-py` | 1 | Vendored file accessors |
-| npm | `@tigrbljs/tigr-asgi-contract-artifacts` | `0.3.6` | `packages/artifacts-npm` | 4 | Packaged artifact exports |
-| rust | `tigr_asgi_contract_artifacts_rs` | `0.3.6` | `packages/artifacts-rs` | 1 | Embedded artifact accessors |
+| python | **`tigr-asgi-contract-artifacts`** | `0.3.7-dev1` | `packages/artifacts-py` | 1 | Vendored file accessors |
+| npm | `@tigrbljs/tigr-asgi-contract-artifacts` | `0.3.7-dev1` | `packages/artifacts-npm` | 4 | Packaged artifact exports |
+| rust | `tigr_asgi_contract_artifacts_rs` | `0.3.7-dev1` | `packages/artifacts-rs` | 1 | Embedded artifact accessors |
 
 ## Artifact Inventory Matrix
 
@@ -18,7 +18,7 @@ Canonical Python artifact package for the Tigr ASGI contract. This package ships
 | `bindings.yaml` | registry | `0a08946ef696` |
 | `capabilities.yaml` | registry | `8ca0167eccbc` |
 | `channels.yaml` | registry | `66a6a3b36551` |
-| `compatibility.yaml` | registry | `b5d1474f01dd` |
+| `compatibility.yaml` | registry | `9e55fe05a0a6` |
 | `completion.yaml` | registry | `9d12d80a74b0` |
 | `directions.yaml` | registry | `5b3e8f536f80` |
 | `event_classification.yaml` | registry | `a1a1c09b20e5` |
@@ -135,8 +135,8 @@ Canonical Python artifact package for the Tigr ASGI contract. This package ships
 | Field | Value |
 | --- | --- |
 | Contract name | `tigr-asgi-contract` |
-| Contract version | `0.3.6` |
-| Artifact version | `0.3.6` |
+| Contract version | `0.3.7-dev1` |
+| Artifact version | `0.3.7-dev1` |
 | Serde version | `1` |
 | Schema draft | `2020-12` |
 | Bindings | 7 |
@@ -171,7 +171,7 @@ Canonical Python artifact package for the Tigr ASGI contract. This package ships
 | Compatibility field | Value | Meaning | Source |
 | --- | --- | --- | --- |
 | `contract_name` | `tigr-asgi-contract` | Canonical contract identifier | `contract/compatibility.yaml` |
-| `contract_version` | `0.3.6` | Published contract version | `contract/compatibility.yaml` |
+| `contract_version` | `0.3.7-dev1` | Published contract version | `contract/compatibility.yaml` |
 | `serde_version` | `1` | Serialization surface version | `contract/compatibility.yaml` |
 | `schema_draft` | `2020-12` | JSON Schema draft level | `contract/compatibility.yaml` |
 
