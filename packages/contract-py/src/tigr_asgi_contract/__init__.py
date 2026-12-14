@@ -21,6 +21,7 @@ from .validators import LEGALITY_ALLOWED_CODES, LEGALITY_CODES, UNSUPPORTED_FEAT
 from .schema_registry import CONTRACT_ARTIFACT_SCHEMA_PATHS, EVENT_PAYLOAD_SCHEMA_PATHS, FRAME_PAYLOAD_SCHEMA_PATHS, EVENT_SCHEMA_IDS, FRAME_SCHEMA_IDS, contract_artifact_schema_path, contract_artifact_has_schema, event_payload_schema_path, frame_payload_schema_path, event_has_payload_schema, frame_has_payload_schema, event_payload_schema_path_for_payload, frame_payload_schema_path_for_payload, validate_event_payload_discriminator, validate_frame_payload_discriminator, event_payload_schema_errors, frame_payload_schema_errors, validate_event_payload_schema, validate_frame_payload_schema, validate_event_payload_schema_strict, validate_frame_payload_schema_strict
 
 __all__ = [
+    "BoundConnection", "HTTPIdentity", "TransportIdentityV1", "validate_transport_identity",
     "CONTRACT_VERSION", "CONTRACT_SERDE_VERSION", "ScopeType", "Channel", "Direction", "Framing", "Binding", "Protocol", "Exchange", "Family", "Subevent", "Frame",
     "EmitCompletionLevel", "SemanticState", "FamilyCapabilities", "Compatibility", "UnitIds", "TlsMetadata", "TransportMetadata",
     "WebSocketScopeExt", "SseScopeExt", "WebTransportScopeExt", "ScopeExt", "DerivedEvent", "EventClassification", "ContractScope",
@@ -42,4 +43,4 @@ __all__ = [
     "validate_event_payload_schema_strict", "validate_frame_payload_schema_strict",
 ]
 
-from .transport_identity import TransportIdentityV1, validate_transport_identity
+from .transport_identity import BoundConnection, HTTPIdentity, TransportIdentityV1, validate_transport_identity

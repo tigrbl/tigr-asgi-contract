@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
@@ -68,3 +69,33 @@ def validate_transport_identity(
             } & event.keys():
                 raise ValueError("identity_lane")
     return value
+
+
+@dataclass(frozen=True, slots=True)
+class BoundConnection:
+    """Reusable carrier facts only. A new mapping is created per HTTP scope."""
+
+    connection_id: str
+
+    def __post_init__(self):
+        if type(self.connection_id) is not str or not self.connection_id.strip():
+            raise ValueError("expected a nonempty opaque connection ID")
+
+    def request(self, request_id: str, stream_id: int | None = None) -> HTTPIdentity:
+        return HTTPIdentity(self, request_id, stream_id)
+
+
+class HTTPIdentity(dict):
+    """Python-only binding to a v1 payload. Serialization drops the binding."""
+
+    __slots__ = ("connection",)
+
+    def __init__(self, connection: BoundConnection, request_id: str, stream_id: int | None = None):
+        if type(request_id) is not str or not request_id.strip():
+            raise ValueError("expected a nonempty opaque request ID")
+        if stream_id is not None and (type(stream_id) is not int or stream_id < 0):
+            raise ValueError("invalid HTTP stream ID")
+        self.connection = connection
+        super().__init__(version=1, connection_id=connection.connection_id, request_id=request_id)
+        if stream_id is not None:
+            self["http_stream_id"] = str(stream_id)
