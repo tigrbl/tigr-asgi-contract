@@ -23,7 +23,7 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `directions.yaml` | registry | `5b3e8f536f80` |
 | `event_classification.yaml` | registry | `a1a1c09b20e5` |
 | `exchanges.yaml` | registry | `efc32610dfb1` |
-| `extensions.yaml` | registry | `9db8fb0c9182` |
+| `extensions.yaml` | registry | `ea9ea4667749` |
 | `families.yaml` | registry | `e8a62db0c0ff` |
 | `frames.yaml` | registry | `20460c3307c9` |
 | `framing.yaml` | registry | `d7e90674cfa9` |
@@ -42,7 +42,7 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `schemas/events/http.request.schema.json` | schema | `5dc3e9637842` |
 | `schemas/events/http.response.body.schema.json` | schema | `aea43c0ae295` |
 | `schemas/events/http.response.pathsend.schema.json` | schema | `93e5ccb15358` |
-| `schemas/events/http.response.start.schema.json` | schema | `e12dd07d4486` |
+| `schemas/events/http.response.start.schema.json` | schema | `274c281983f4` |
 | `schemas/events/lifespan.shutdown.complete.schema.json` | schema | `a7dab0910c2c` |
 | `schemas/events/lifespan.shutdown.failed.schema.json` | schema | `40a49256ac6e` |
 | `schemas/events/lifespan.shutdown.schema.json` | schema | `6eda511d8920` |
@@ -82,7 +82,7 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `schemas/frames/http-1-1-message.schema.json` | schema | `11984505830d` |
 | `schemas/frames/http-request-body-chunk.schema.json` | schema | `8fa1b4990502` |
 | `schemas/frames/http-response-body-chunk.schema.json` | schema | `b98ba92c69c8` |
-| `schemas/frames/http-response-start-frame.schema.json` | schema | `dc7632c80201` |
+| `schemas/frames/http-response-start-frame.schema.json` | schema | `be4fa85b929f` |
 | `schemas/frames/json-rpc-error-object.schema.json` | schema | `33f576f0afe1` |
 | `schemas/frames/json-rpc-notification-object.schema.json` | schema | `10cec03e763c` |
 | `schemas/frames/json-rpc-request-object.schema.json` | schema | `205faf614cbb` |
@@ -128,7 +128,7 @@ Canonical Rust artifact crate for the Tigr ASGI contract. This package ships the
 | `scope_types.yaml` | registry | `620b4d20180e` |
 | `semantics.yaml` | registry | `e3bc8fe532b8` |
 | `subevents.yaml` | registry | `3f5432b79a57` |
-| `surfaces.yaml` | registry | `7bae2973aad0` |
+| `surfaces.yaml` | registry | `a64eb9cea97a` |
 
 ## Release Matrix
 

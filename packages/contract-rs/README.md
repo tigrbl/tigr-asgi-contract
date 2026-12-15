@@ -6,9 +6,9 @@ Generated Rust contract crate for the Tigr ASGI contract. It is generated from t
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | `tigr-asgi-contract` | `0.3.7` | `packages/contract-py` | 25 | Enums, models, validators |
-| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.7` | `packages/contract-npm` | 24 | TypeScript and TSX surfaces |
-| rust | **`tigr_asgi_contract_rs`** | `0.3.7` | `packages/contract-rs` | 21 | Serde-friendly contract surfaces |
+| python | `tigr-asgi-contract` | `0.3.7` | `packages/contract-py` | 26 | Enums, models, validators |
+| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.7` | `packages/contract-npm` | 25 | TypeScript and TSX surfaces |
+| rust | **`tigr_asgi_contract_rs`** | `0.3.7` | `packages/contract-rs` | 22 | Serde-friendly contract surfaces |
 
 ## Generated Surface Matrix
 
@@ -29,6 +29,7 @@ Generated Rust contract crate for the Tigr ASGI contract. It is generated from t
 | `models` | `src/models.rs` |
 | `protocols` | `src/protocols.rs` |
 | `registry` | `src/registry.rs` |
+| `response_buffer` | `src/response_buffer.rs` |
 | `scope` | `src/scope.rs` |
 | `scope_types` | `src/scope_types.rs` |
 | `subevents` | `src/subevents.rs` |
