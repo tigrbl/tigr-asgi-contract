@@ -6,9 +6,9 @@ Generated TypeScript and TSX contract package for the Tigr ASGI contract. It is 
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | `tigr-asgi-contract` | `0.3.7` | `packages/contract-py` | 25 | Enums, models, validators |
-| npm | **`@tigrbljs/tigr-asgi-contract`** | `0.3.7` | `packages/contract-npm` | 24 | TypeScript and TSX surfaces |
-| rust | `tigr_asgi_contract_rs` | `0.3.7` | `packages/contract-rs` | 21 | Serde-friendly contract surfaces |
+| python | `tigr-asgi-contract` | `0.3.7` | `packages/contract-py` | 26 | Enums, models, validators |
+| npm | **`@tigrbljs/tigr-asgi-contract`** | `0.3.7` | `packages/contract-npm` | 25 | TypeScript and TSX surfaces |
+| rust | `tigr_asgi_contract_rs` | `0.3.7` | `packages/contract-rs` | 22 | Serde-friendly contract surfaces |
 
 ## Generated Surface Matrix
 
@@ -29,6 +29,7 @@ Generated TypeScript and TSX contract package for the Tigr ASGI contract. It is 
 | `models` | `src/models.ts` |
 | `protocols` | `src/protocols.ts` |
 | `registry` | `src/registry.ts` |
+| `response_buffer` | `src/response_buffer.ts` |
 | `scope` | `src/scope.ts` |
 | `scope_types` | `src/scope_types.ts` |
 | `subevents` | `src/subevents.ts` |

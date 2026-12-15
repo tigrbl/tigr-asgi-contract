@@ -8,6 +8,10 @@
     ]
   },
   "properties": {
+    "tigr.http.response.buffer": {
+      "type": "boolean",
+      "description": "When advertised, true requests whole-response collection before delivery. False or omission uses default delivery."
+    },
     "body": {},
     "bytes": {},
     "code": {

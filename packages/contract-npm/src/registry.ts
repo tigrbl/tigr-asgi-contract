@@ -1156,6 +1156,16 @@ export const EXTENSIONS = {
         "required": false
       }
     }
+  },
+  "tigr.http.response.buffer": {
+    "scope_key": "tigr.http.response.buffer",
+    "event_type": "http.response.start",
+    "fields": {
+      "tigr.http.response.buffer": {
+        "type": "boolean",
+        "required": false
+      }
+    }
   }
 } as const;
 

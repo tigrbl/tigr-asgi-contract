@@ -90,6 +90,7 @@ pub struct UnitIds {
 }
 """)
     write(OUT / "transport_identity.rs", Path(__file__).with_name("transport_identity.rs.in").read_text(encoding="utf-8"))
+    write(OUT / "response_buffer.rs", Path(__file__).with_name("response_buffer.rs.in").read_text(encoding="utf-8"))
     write(OUT / "models.rs", """use crate::capabilities::FamilyCapabilities;
 use crate::transport_identity::TransportIdentityV1;
 use serde::{Deserialize, Serialize};
@@ -262,6 +263,7 @@ pub struct ContractEvent {{
     )
     write(OUT / "lib.rs", """pub mod version;
 pub mod transport_identity;
+pub mod response_buffer;
 pub mod scope_types;
 pub mod channels;
 pub mod directions;

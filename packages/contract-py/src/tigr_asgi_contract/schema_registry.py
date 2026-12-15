@@ -192,6 +192,8 @@ def event_payload_schema_errors(event_type: str, event: dict[str, Any]) -> list[
         errors.append("jsonrpc_requires_complete_document")
     if framing == "ndjson" and event.get("jsonrpc_complete", False):
         errors.append("ndjson_must_not_assert_jsonrpc_complete")
+    if event_type == "http.response.start" and "tigr.http.response.buffer" in event and type(event["tigr.http.response.buffer"]) is not bool:
+        errors.append("response_buffer_must_be_boolean")
     if event_type == "http.response.start" and not isinstance(event.get("status"), int):
         errors.append("status_required")
     if event_type == "http.response.pathsend" and not _is_present_string(event.get("path")):
@@ -247,6 +249,8 @@ def frame_payload_schema_errors(frame: str, payload: dict[str, Any]) -> list[str
         errors.append("frame_mismatch")
     if "subsurface" in payload:
         errors.append("subsurface_not_allowed")
+    if frame == "http-response-start-frame" and "tigr.http.response.buffer" in payload and type(payload["tigr.http.response.buffer"]) is not bool:
+        errors.append("response_buffer_must_be_boolean")
     if frame == "http-response-start-frame" and not isinstance(payload.get("status"), int):
         errors.append("status_required")
     if frame == "asgi-pathsend-extension" and not _is_present_string(payload.get("path")):

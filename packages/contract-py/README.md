@@ -6,9 +6,9 @@ Generated Python contract package for the Tigr ASGI contract. It is generated fr
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | **`tigr-asgi-contract`** | `0.3.7` | `packages/contract-py` | 25 | Enums, models, validators |
-| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.7` | `packages/contract-npm` | 24 | TypeScript and TSX surfaces |
-| rust | `tigr_asgi_contract_rs` | `0.3.7` | `packages/contract-rs` | 21 | Serde-friendly contract surfaces |
+| python | **`tigr-asgi-contract`** | `0.3.7` | `packages/contract-py` | 26 | Enums, models, validators |
+| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.7` | `packages/contract-npm` | 25 | TypeScript and TSX surfaces |
+| rust | `tigr_asgi_contract_rs` | `0.3.7` | `packages/contract-rs` | 22 | Serde-friendly contract surfaces |
 
 ## Generated Surface Matrix
 
@@ -30,6 +30,7 @@ Generated Python contract package for the Tigr ASGI contract. It is generated fr
 | `models` | `tigr_asgi_contract/models.py` |
 | `protocols` | `tigr_asgi_contract/protocols.py` |
 | `registry` | `tigr_asgi_contract/registry.py` |
+| `response_buffer` | `tigr_asgi_contract/response_buffer.py` |
 | `schema_registry` | `tigr_asgi_contract/schema_registry.py` |
 | `scope` | `tigr_asgi_contract/scope.py` |
 | `scope_types` | `tigr_asgi_contract/scope_types.py` |

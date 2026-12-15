@@ -1781,7 +1781,7 @@ surface_catalog:
     - id: feat:event-payload-http-response-start
       title: HTTP response start event payload schema
       description: Defines the payload field contract for http.response.start event
-        instances.
+        instances including optional tigr.http.response.buffer delivery policy.
       horizon: current
       target_claim_tier: T2
       spec_ids:

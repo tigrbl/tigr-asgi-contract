@@ -43,7 +43,7 @@
     },
     {
       "path": "extensions.yaml",
-      "sha256": "9db8fb0c918274ef738a6d44dffb2058388ce6716ca253d071abaf44af1382bc"
+      "sha256": "ea9ea4667749a2d9815701d071ecd878a7ab4206fd5e3dc930869829744b8b25"
     },
     {
       "path": "families.yaml",
@@ -119,7 +119,7 @@
     },
     {
       "path": "schemas/events/http.response.start.schema.json",
-      "sha256": "e12dd07d44864866e3b023a24552d4d4a263a5905851b0b1ee0b7b2b4aca9521"
+      "sha256": "274c281983f4f46c1e82aacb38f66ca7633cbebb188de5e5b4b9f77584caa5b4"
     },
     {
       "path": "schemas/events/lifespan.shutdown.complete.schema.json",
@@ -279,7 +279,7 @@
     },
     {
       "path": "schemas/frames/http-response-start-frame.schema.json",
-      "sha256": "dc7632c80201366e785e7ac33a3e3c187f266c50e375598a6c1e57752c7d52eb"
+      "sha256": "be4fa85b929f3350abef6ff1c6f867cf3666a3d7e8a4958fff42ce021fa53a73"
     },
     {
       "path": "schemas/frames/json-rpc-error-object.schema.json",
@@ -463,7 +463,7 @@
     },
     {
       "path": "surfaces.yaml",
-      "sha256": "7bae2973aad003b1505b05823e88c723e71e061ea38c50e3619322fde193fea9"
+      "sha256": "a64eb9cea97ae4e22212129dc4d80da0f3397ec49267302d48e3832b7b3484ed"
     }
   ]
 }
