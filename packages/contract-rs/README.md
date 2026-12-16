@@ -6,9 +6,9 @@ Generated Rust contract crate for the Tigr ASGI contract. It is generated from t
 
 | Ecosystem | Package | Version | Path | Surface files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| python | `tigr-asgi-contract` | `0.3.7` | `packages/contract-py` | 26 | Enums, models, validators |
-| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.7` | `packages/contract-npm` | 25 | TypeScript and TSX surfaces |
-| rust | **`tigr_asgi_contract_rs`** | `0.3.7` | `packages/contract-rs` | 22 | Serde-friendly contract surfaces |
+| python | `tigr-asgi-contract` | `0.3.8-dev1` | `packages/contract-py` | 26 | Enums, models, validators |
+| npm | `@tigrbljs/tigr-asgi-contract` | `0.3.8-dev1` | `packages/contract-npm` | 25 | TypeScript and TSX surfaces |
+| rust | **`tigr_asgi_contract_rs`** | `0.3.8-dev1` | `packages/contract-rs` | 22 | Serde-friendly contract surfaces |
 
 ## Generated Surface Matrix
 
@@ -42,8 +42,8 @@ Generated Rust contract crate for the Tigr ASGI contract. It is generated from t
 | Field | Value |
 | --- | --- |
 | Contract name | `tigr-asgi-contract` |
-| Contract version | `0.3.7` |
-| Artifact version | `0.3.7` |
+| Contract version | `0.3.8-dev1` |
+| Artifact version | `0.3.8-dev1` |
 | Serde version | `1` |
 | Schema draft | `2020-12` |
 | Bindings | 7 |
@@ -78,7 +78,7 @@ Generated Rust contract crate for the Tigr ASGI contract. It is generated from t
 | Compatibility field | Value | Meaning | Source |
 | --- | --- | --- | --- |
 | `contract_name` | `tigr-asgi-contract` | Canonical contract identifier | `contract/compatibility.yaml` |
-| `contract_version` | `0.3.7` | Published contract version | `contract/compatibility.yaml` |
+| `contract_version` | `0.3.8-dev1` | Published contract version | `contract/compatibility.yaml` |
 | `serde_version` | `1` | Serialization surface version | `contract/compatibility.yaml` |
 | `schema_draft` | `2020-12` | JSON Schema draft level | `contract/compatibility.yaml` |
 
