@@ -1,7 +1,7 @@
 {
   "name": "tigr-asgi-contract",
-  "contract_version": "0.3.7",
-  "artifact_version": "0.3.7",
+  "contract_version": "0.3.8-dev1",
+  "artifact_version": "0.3.8-dev1",
   "serde_version": 1,
   "schema_draft": "2020-12",
   "files": [
@@ -23,7 +23,7 @@
     },
     {
       "path": "compatibility.yaml",
-      "sha256": "123c7a6120b58af467b496c64737189aaed71d6fbb09430e7c414df626a57c7d"
+      "sha256": "d32733ccd18c5900bcf44e1dbc396366f8a523222cb20bb8b1e31e26049ae667"
     },
     {
       "path": "completion.yaml",

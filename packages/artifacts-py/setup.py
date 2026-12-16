@@ -2,10 +2,21 @@ from __future__ import annotations
 from pathlib import Path
 from setuptools import setup
 from setuptools.command.build_py import build_py as _build_py
+from setuptools.command.sdist import sdist as _sdist
 import shutil
 
-ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "contract"
+PACKAGE = Path(__file__).resolve().parent
+# A source archive has no surrounding monorepo.
+SRC = PACKAGE / "contract"
+if not SRC.is_dir():
+    SRC = PACKAGE.parent.parent / "contract"
+
+
+class sdist(_sdist):
+    def make_release_tree(self, base_dir, files):
+        super().make_release_tree(base_dir, files)
+        shutil.copytree(SRC, Path(base_dir) / "contract")
+
 
 class build_py(_build_py):
     def run(self):
@@ -15,4 +26,4 @@ class build_py(_build_py):
         shutil.copytree(SRC, target)
         super().run()
 
-setup(cmdclass={"build_py": build_py})
+setup(cmdclass={"build_py": build_py, "sdist": sdist})
