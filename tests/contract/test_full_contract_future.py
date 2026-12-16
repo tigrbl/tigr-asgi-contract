@@ -186,3 +186,15 @@ def test_protocol_observable_ssot_traceability() -> None:
 def test_pathsend_event_is_in_event_contract() -> None:
     event_schema = json.loads((CONTRACT / "schemas" / "event.schema.json").read_text(encoding="utf-8"))
     assert "http.response.pathsend" in event_schema["properties"]["type"]["enum"]
+
+
+def test_optional_borrowed_payloads_are_scoped_to_send_events():
+    registry = load_yaml("extensions.yaml")["extensions"]
+    for key, event, field in (
+        ("tigr.http.body.view", "http.response.body", "body"),
+        ("tigr.websocket.segments", "websocket.send", "bytes"),
+    ):
+        entry = registry[key]
+        assert entry["scope_key"] == key
+        assert entry["event_type"] == event
+        assert entry["fields"][field]["required"] is False

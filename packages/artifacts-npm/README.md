@@ -23,7 +23,7 @@ Canonical npm artifact package for the Tigr ASGI contract. This package ships th
 | `directions.yaml` | registry | `5b3e8f536f80` |
 | `event_classification.yaml` | registry | `a1a1c09b20e5` |
 | `exchanges.yaml` | registry | `efc32610dfb1` |
-| `extensions.yaml` | registry | `ea9ea4667749` |
+| `extensions.yaml` | registry | `e89ad40a071d` |
 | `families.yaml` | registry | `e8a62db0c0ff` |
 | `frames.yaml` | registry | `20460c3307c9` |
 | `framing.yaml` | registry | `d7e90674cfa9` |
