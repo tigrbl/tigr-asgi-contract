@@ -843,6 +843,10 @@ EXTENSIONS = {'asgi.pathsend': {'event_type': 'http.response.pathsend',
                          'verified': {'required': False, 'type': 'boolean'},
                          'version': {'required': False, 'type': 'string'}},
               'scope_key': 'tls'},
+ 'tigr.http.body.view': {'event_type': 'http.response.body',
+                         'fields': {'body': {'required': False,
+                                             'type': 'immutable_byte_view'}},
+                         'scope_key': 'tigr.http.body.view'},
  'tigr.http.response.buffer': {'event_type': 'http.response.start',
                                'fields': {'tigr.http.response.buffer': {'required': False,
                                                                         'type': 'boolean'}},
@@ -857,7 +861,11 @@ EXTENSIONS = {'asgi.pathsend': {'event_type': 'http.response.pathsend',
                                                                  'type': 'string'},
                                         'version': {'required': True,
                                                     'type': 'integer'}},
-                             'scope_key': 'transport_identity'}}
+                             'scope_key': 'transport_identity'},
+ 'tigr.websocket.segments': {'event_type': 'websocket.send',
+                             'fields': {'bytes': {'required': False,
+                                                  'type': 'binary_prefix_and_immutable_payload'}},
+                             'scope_key': 'tigr.websocket.segments'}}
 
 CHANNELS = ['receive', 'send']
 

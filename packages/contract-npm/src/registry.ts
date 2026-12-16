@@ -1166,6 +1166,26 @@ export const EXTENSIONS = {
         "required": false
       }
     }
+  },
+  "tigr.http.body.view": {
+    "scope_key": "tigr.http.body.view",
+    "event_type": "http.response.body",
+    "fields": {
+      "body": {
+        "type": "immutable_byte_view",
+        "required": false
+      }
+    }
+  },
+  "tigr.websocket.segments": {
+    "scope_key": "tigr.websocket.segments",
+    "event_type": "websocket.send",
+    "fields": {
+      "bytes": {
+        "type": "binary_prefix_and_immutable_payload",
+        "required": false
+      }
+    }
   }
 } as const;
 

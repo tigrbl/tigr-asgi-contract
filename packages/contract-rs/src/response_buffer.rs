@@ -22,3 +22,7 @@ fn response_buffer_is_optional_and_strict() {
         assert!(serde_json::from_value::<HttpResponseBuffer>(serde_json::json!({"tigr.http.response.buffer": invalid})).is_err());
     }
 }
+
+pub const HTTP_BODY_VIEW: &str = "tigr.http.body.view";
+pub const WEBSOCKET_SEGMENTS: &str = "tigr.websocket.segments";
+pub type BinarySegments<'a> = (&'a [u8], &'a [u8]);
