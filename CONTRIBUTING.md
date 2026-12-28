@@ -143,3 +143,10 @@ Please include:
 ## Conduct
 
 By participating, you agree to abide by the repository [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Shared contribution workflow
+
+See the [tigrbl contribution guide](https://github.com/tigrbl/.github/blob/master/CONTRIBUTING.md)
+for finding an issue, preparing a change and reporting checks. Follow the
+project-specific instructions above wherever they differ. The pull request
+discovery question is optional.
